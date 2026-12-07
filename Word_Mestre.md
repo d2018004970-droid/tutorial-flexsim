@@ -143,7 +143,7 @@ MODELOS E COLOCAÇÕES:
 1 – GREEN; 2 - YELLOW
 
 [OBJETO]
-Source – CHEGADAS_PLACAS_VIRGENS
+Source – CHEGADA_PLACAS_VIRGENS
 
 [TRIGGERS]
 Criar Modelos:
@@ -2112,7 +2112,7 @@ Após realizar a conexão, observa-se que no Combiner - "MONTAGEM" surge em Comp
 
 [PROPERTIES]
 [VISUALS]
-[ Mid6_small.png] X = 63.00 ; Y = -10.00 ; Z = 0.00
+[Mid6_small.png] X = 63.00 ; Y = -10.00 ; Z = 0.00
 
 [TRIGGERS]
 On Entry [properties.png] → Set Object color:
@@ -4051,7 +4051,7 @@ Value: <b>“REPROVADA”</b>
 Lógica de chegada de placas virgens antes x depois.
 
 [OBJETO]
-Source - "ENTRADA_PLACAS_VIRGENS"
+Source - "CHEGADAS_PLACAS_VIRGENS"
 [OBSERVACAO]
 Antes - A partir do tempo t=0 segundos, chegam placas a cada 10 segundos, em uma hora temos 3600 segundos, ou seja, chegam 360 placas por hora, de forma aleatória mas com probabilidade de 50% para Modelo 1 ou Modelo 2.
 
@@ -4066,7 +4066,7 @@ Configurando a lógica no objeto
 AULA6_MODELO11_ETAPA3_1.png
 
 [OBJETO]
-Source - "ENTRADA_PLACAS_VIRGENS"
+Source - "CHEGADAS_PLACAS_VIRGENS"
 
 [PROPERTIES]
 [SOURCE]
@@ -4093,7 +4093,7 @@ A interpretação da tabela de Arrival Schedule é a seguinte:
 Em todo ciclo de 1 hora, chegam 2 lotes de placas virgens, sendo o primeiro lote com 180 unidades do Modelo 1 e o segundo lote com 180 unidades do Modelo 2.
 
 O motivo de estar 0 no ArrivalTime de 3600 é porque o sistema enxerga que quando há repetição, e dessa forma, a cada uma hora, o modelo deve chegar a quantidade programada para t = 3600 mas também a programada para o t = 0 pois ele repete o ciclo.
-Sendo assim, se configurar 180 para Arrival3 e Arrival4, o sistema entende que a cada hora chegam 720 placas virgens, sendo 320 do Modelo 1 e 320 do Modelo 2, chegando o dobro do que deveria.
+Sendo assim, se configurar 180 para Arrival3 e Arrival4, o sistema entende que a cada hora chegam 720 placas virgens, sendo 360 do Modelo 1 e 360 do Modelo 2, chegando o dobro do que deveria.
 [FIM_COLUNA]
 
 [ETAPA] Etapa 04 - Aproximando Placas impressas do Teste

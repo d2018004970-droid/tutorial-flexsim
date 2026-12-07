@@ -1,5 +1,5 @@
 ﻿=== RELATORIO DE GERACAO DO SITE — Tutorial FlexSim ===
-Gerado em: 07/12/2026 14:16:18
+Gerado em: 07/12/2026 15:36:33
 
 Aulas: 7
 Modelos: 13
@@ -8,7 +8,7 @@ Colunas: 185
 Prints referenciados: 302
 Roteiros para download (downloads/roteiros): 10
 Arquivos para download referenciados: 2
-Imagens otimizadas nesta execucao: 2
+Imagens otimizadas nesta execucao: 0
 
 === AVISOS (6) ===
 - Aula 1 sem titulo apos o traco.

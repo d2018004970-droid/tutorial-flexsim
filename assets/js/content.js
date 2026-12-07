@@ -1,7 +1,7 @@
 ﻿window.TUTORIAL_CONTENT = {
     "meta":  {
                  "title":  "Tutorial de Modelagem utilizando FlexSim Education v2027-0",
-                 "generatedAt":  "2026-12-07T14:16:17.5982513-03:00",
+                 "generatedAt":  "2026-12-07T15:36:27.9617861-03:00",
                  "source":  "Word_Mestre.md",
                  "counts":  {
                                 "courses":  7,
@@ -238,7 +238,7 @@
                                                                                                   "1 – GREEN; 2 - YELLOW"
                                                                                               ],
                                                                                   "objeto":  [
-                                                                                                 "Source – CHEGADAS_PLACAS_VIRGENS"
+                                                                                                 "Source – CHEGADA_PLACAS_VIRGENS"
                                                                                              ],
                                                                                   "caminho":  [
 
@@ -4592,7 +4592,7 @@
                                                                                                          "key":  "VISUALS",
                                                                                                          "title":  "Visuals",
                                                                                                          "lines":  [
-                                                                                                                       "[ Mid6_small.png] X = 63.00 ; Y = -10.00 ; Z = 0.00"
+                                                                                                                       "[Mid6_small.png] X = 63.00 ; Y = -10.00 ; Z = 0.00"
                                                                                                                    ]
                                                                                                      },
                                                                                                      {
@@ -10531,7 +10531,7 @@
 
                                                                                               ],
                                                                                   "objeto":  [
-                                                                                                 "Source - \"ENTRADA_PLACAS_VIRGENS\""
+                                                                                                 "Source - \"CHEGADAS_PLACAS_VIRGENS\""
                                                                                              ],
                                                                                   "caminho":  [
 
@@ -10563,7 +10563,7 @@
 
                                                                                               ],
                                                                                   "objeto":  [
-                                                                                                 "Source - \"ENTRADA_PLACAS_VIRGENS\""
+                                                                                                 "Source - \"CHEGADAS_PLACAS_VIRGENS\""
                                                                                              ],
                                                                                   "caminho":  [
 
@@ -10602,7 +10602,7 @@
                                                                                                           "Em todo ciclo de 1 hora, chegam 2 lotes de placas virgens, sendo o primeiro lote com 180 unidades do Modelo 1 e o segundo lote com 180 unidades do Modelo 2.",
                                                                                                           "",
                                                                                                           "O motivo de estar 0 no ArrivalTime de 3600 é porque o sistema enxerga que quando há repetição, e dessa forma, a cada uma hora, o modelo deve chegar a quantidade programada para t = 3600 mas também a programada para o t = 0 pois ele repete o ciclo.",
-                                                                                                          "Sendo assim, se configurar 180 para Arrival3 e Arrival4, o sistema entende que a cada hora chegam 720 placas virgens, sendo 320 do Modelo 1 e 320 do Modelo 2, chegando o dobro do que deveria."
+                                                                                                          "Sendo assim, se configurar 180 para Arrival3 e Arrival4, o sistema entende que a cada hora chegam 720 placas virgens, sendo 360 do Modelo 1 e 360 do Modelo 2, chegando o dobro do que deveria."
                                                                                                       ]
                                                                                                   ]
                                                                               }

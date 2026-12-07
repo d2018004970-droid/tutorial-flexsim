@@ -694,7 +694,8 @@ $encParams = New-Object System.Drawing.Imaging.EncoderParameters(1)
 $encParams.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [int64]$JpegQuality)
 
 $optimizedCount = 0
-Get-ChildItem $ImagesDir -File | Where-Object { $_.Extension -match '\.(png|jpg|jpeg|bmp)$' } | ForEach-Object {
+# GIFs entram aqui tambem: o DrawImage pega so o primeiro quadro, que o site mostra parado (com botao de play).
+Get-ChildItem $ImagesDir -File | Where-Object { $_.Extension -match '\.(png|jpg|jpeg|bmp|gif)$' } | ForEach-Object {
   $srcFile = $_
   $destName = [System.IO.Path]::GetFileNameWithoutExtension($srcFile.Name) + '.jpg'
   $destFile = Join-Path $WebImagesDir $destName

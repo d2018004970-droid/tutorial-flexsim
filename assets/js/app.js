@@ -492,7 +492,15 @@
         if (pr.w) img.width = pr.w;
         if (pr.h) img.height = pr.h;
         img.addEventListener('error', function () { img.src = originalImagePath(pr.file); });
-        media.appendChild(img);
+        if (/\.gif$/i.test(pr.file)) {
+          // na página fica só o 1º quadro (images/web) com o botão de play; a animação roda ao ampliar
+          var thumb = el('span', 'gif-thumb');
+          thumb.title = 'Clique para reproduzir';
+          thumb.appendChild(img);
+          media.appendChild(thumb);
+        } else {
+          media.appendChild(img);
+        }
       });
       body.appendChild(media);
     }
@@ -904,7 +912,10 @@
   }
   function updateLightbox() {
     var img = LB.gallery[LB.index];
-    LB.img.src = img.dataset.full || img.src;
+    var src = img.dataset.full || img.src;
+    // endereço novo a cada abertura: sem isso o navegador continua o GIF de onde estava
+    if (/\.gif$/i.test(src)) src += '?play=' + Date.now();
+    LB.img.src = src;
     LB.img.alt = img.alt || '';
     LB.zoom = 1; LB.pan = { x: 0, y: 0 }; applyZoom();
     LB.prevBtn.classList.toggle('is-disabled', LB.index === 0);
