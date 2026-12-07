@@ -228,8 +228,9 @@ foreach ($ln in $WorkLines) {
         $curStage = $null; continue
       }
       $stageType = 'normal'
-      if ($rest -match '(?i)resultado') { $stageType = 'results' }
-      elseif ($rest -match '(?i)final') { $stageType = 'final' }
+      # So e "Resultados" se o titulo COMECA assim (com ou sem "Etapa NN -"); a palavra no meio do titulo nao conta.
+      if ($rest -match '(?i)^\s*(Etapa\s*\d+\W+)?resultados?\b') { $stageType = 'results' }
+      elseif ($rest -match '(?i)\bfinal\b') { $stageType = 'final' }
       $numMatch = [regex]::Match($rest, '(?i)Etapa\s*0*(\d+)')
       $stageNumber = if ($numMatch.Success) { '{0:D2}' -f [int]$numMatch.Groups[1].Value } else { '{0:D2}' -f ($curModel.stages.Count + 1) }
       $curStage = [PSCustomObject]@{

@@ -1,7 +1,7 @@
 ﻿window.TUTORIAL_CONTENT = {
     "meta":  {
                  "title":  "Tutorial de Modelagem utilizando FlexSim Education v2027-0",
-                 "generatedAt":  "2026-12-07T15:36:27.9617861-03:00",
+                 "generatedAt":  "2026-12-07T15:44:16.4218923-03:00",
                  "source":  "Word_Mestre.md",
                  "counts":  {
                                 "courses":  7,
@@ -6577,7 +6577,7 @@
                                                           {
                                                               "id":  "modelo-08-etapa-03",
                                                               "number":  "03",
-                                                              "type":  "final",
+                                                              "type":  "normal",
                                                               "title":  "Etapa 03 – Empilhadeira para Pallets finalizados",
                                                               "columns":  [
                                                                               {
@@ -10789,7 +10789,7 @@
                                                           {
                                                               "id":  "modelo-11-etapa-06",
                                                               "number":  "06",
-                                                              "type":  "results",
+                                                              "type":  "normal",
                                                               "title":  "Etapa 06 - Rodando o Experimenter e analisando os resultados",
                                                               "columns":  [
                                                                               {
@@ -12246,7 +12246,7 @@
                                                           {
                                                               "id":  "modelo-12-etapa-06",
                                                               "number":  "06",
-                                                              "type":  "results",
+                                                              "type":  "normal",
                                                               "title":  "Etapa 06 - Rodando o Experimenter e analisando os resultados",
                                                               "columns":  [
                                                                               {
