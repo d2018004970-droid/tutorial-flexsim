@@ -1,14 +1,14 @@
 ﻿window.TUTORIAL_CONTENT = {
     "meta":  {
                  "title":  "Tutorial de Modelagem utilizando FlexSim Education v2027-0",
-                 "generatedAt":  "2026-11-13T14:50:13.5670729-03:00",
+                 "generatedAt":  "2026-12-07T14:16:17.5982513-03:00",
                  "source":  "Word_Mestre.md",
                  "counts":  {
                                 "courses":  7,
-                                "models":  12,
-                                "stages":  69,
-                                "columns":  150,
-                                "prints":  263,
+                                "models":  13,
+                                "stages":  78,
+                                "columns":  185,
+                                "prints":  302,
                                 "roteiros":  10,
                                 "downloads":  2
                             }
@@ -10459,7 +10459,7 @@
                                                                                                  ],
                                                                                   "observacoes":  [
                                                                                                       [
-                                                                                                          "Na imagem 4 deste passo, veja que não deleta-se o Operator conectado à Porta Central de cada Impressora, isso se dá pois eles ainda vão executar uma atividade nestes Processors, que no caso é o Process Time, ou seja, vão operar a máquina, mas não realização mais o transporte saindo da máquina.",
+                                                                                                          "Na imagem 4 deste passo, veja que não deleta-se o Operator conectado à Porta Central de cada Impressora, isso se dá pois eles ainda vão executar uma atividade nestes Processors, que no caso é o Process Time, ou seja, vão operar a máquina, mas não realizarão mais o transporte saindo da máquina.",
                                                                                                           "",
                                                                                                           "Diferente do que foi feito com os Outputs dos estoques de placas virgens e reprovadas, em que os Operators eram responsáveis somente pelo transporte."
                                                                                                       ]
@@ -11579,6 +11579,1861 @@
                                                                       ]
                                                       },
                                            "roteiroFile":  null
+                                       },
+                                       {
+                                           "id":  "modelo-12",
+                                           "number":  12,
+                                           "label":  "6.2) Modelo 12",
+                                           "stages":  [
+                                                          {
+                                                              "id":  "modelo-12-etapa-01",
+                                                              "number":  "01",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 01 - Aproximando o estoque de placas aprovadas, montagem e acabamento",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Desabilitando Use Transports do Outputs dos objetos",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA1_1.png",
+                                                                                                     "w":  1711,
+                                                                                                     "h":  914
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA1_2.png",
+                                                                                                     "w":  1715,
+                                                                                                     "h":  920
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Queue - \"PLACAS_IMPRESSAS_APROVADAS\"",
+                                                                                                 "Combiner - \"MONTAGEM\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "OUTPUT",
+                                                                                                         "title":  "Output",
+                                                                                                         "lines":  [
+                                                                                                                       "[UNCHECK] Use Transport"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Na imagem 2 deste passo, veja que não deleta-se o Operator conectado à Porta Central da Montagem, isso se dá pois ele ainda vai executar uma atividade neste Combiner, que no caso é o Process Time, ou seja, vai operar a máquina, mas não realizará mais o transporte saindo da máquina.",
+                                                                                                          "",
+                                                                                                          "Diferente do que foi feito com o Output do estoque de placas aprovadas, em que o Operator era responsável somente pelo transporte."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-02",
+                                                              "number":  "02",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 02 - Novo operador para o Acabamento",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Renomeando operador da Montagem",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA2_1.png",
+                                                                                                     "w":  1717,
+                                                                                                     "h":  916
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Operator - \"OPERADOR_MONTAGEM_ACABAMENTO\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "NOME",
+                                                                                                         "title":  "Nome",
+                                                                                                         "lines":  [
+                                                                                                                       "Operator - \"OPERADOR_MONTAGEM\""
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O operador da Montagem foi renomeado para OPERADOR_MONTAGEM, pois o mesmo operador vai operar apenas a Montagem e não mais o Acabamento, ou seja, vai executar o Process Time somente do Combiner \"MONTAGEM\"."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Adicionando operador para o Acabamento",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA2_2.png",
+                                                                                                     "w":  1716,
+                                                                                                     "h":  916
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA2_3.png",
+                                                                                                     "w":  1715,
+                                                                                                     "h":  911
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Operator - \"OPERADOR_ACABAMENTO\"",
+                                                                                                 "Separator - \"ACABAMENTO\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "NOME",
+                                                                                                         "title":  "Nome",
+                                                                                                         "lines":  [
+                                                                                                                       "\"OPERADOR_ACABAMENTO\""
+                                                                                                                   ]
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "key":  "VISUALS",
+                                                                                                         "title":  "Visuals",
+                                                                                                         "lines":  [
+                                                                                                                       "\"OPERADOR_ACABAMENTO\" - [Mid6_small.png] X = 70.00 ; Y = 2.50 ; Z = 0.00"
+                                                                                                                   ]
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "key":  "PROCESSOR",
+                                                                                                         "title":  "Processor",
+                                                                                                         "lines":  [
+                                                                                                                       "\"ACABAMENTO\" - Operator: [eyedropper.png] → Operator “OPERADOR_ACABAMENTO”"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "As conexões estabelecidas neste passo são:",
+                                                                                                          "Conexão com Atalho \"S\" de OPERADOR_ACABAMENTO → ACABAMENTO"
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-03",
+                                                              "number":  "03",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 03 - Reduzindo as perdas na Inspeção e Embalagem",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Desabilitando as manutenções corretivas",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA3_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "MTBF MTTR - \"MTBF_MTTR_INSPECAO_EMBALAGEM\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Na Toolbox, em MTBF MTTR, clique com o botão direito em \"MTBF_MTTR_INSPECAO_EMBALAGEM\" e desmarque a opção Enabled."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Com a manutenção preventiva sendo executada, a expectativa é de que não ocorram mais as corretivas emergenciais (das 10h às 11h). Os parâmetros da tabela não precisam ser alterados, basta desabilitá-la.",
+                                                                                                          "",
+                                                                                                          "Após essa alteração, o estoque na entrada do MultiProcessor cai para 1131 placas e a quantidade de pallets expedidos passa para 62."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Reduzindo o tempo de inspeção",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA3_2.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "MultiProcessor - \"INSPECAO_EMBALAGEM\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "MULTIPROCESSOR",
+                                                                                                         "title":  "MultiProcessor",
+                                                                                                         "lines":  [
+                                                                                                                       "1 - INSPECAO",
+                                                                                                                       "Process Time: \u003cb\u003e2\u003c/b\u003e (s)"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O tempo da inspeção passa de 4 para 2 segundos. A EMBALAGEM continua com 4 segundos.",
+                                                                                                          "",
+                                                                                                          "Após essa alteração, o estoque na entrada do MultiProcessor cai para 890 placas e a quantidade de pallets expedidos passa para 63."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Acelerando o movimento do braço robótico",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA3_3.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Robot - \"ROBO_INSPECAO_EMBALAGEM\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "ROBOT",
+                                                                                                         "title":  "Robot",
+                                                                                                         "lines":  [
+                                                                                                                       "Move Time: \u003cb\u003e1\u003c/b\u003e (s)"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O Move Time passa de 2 para 1 segundo, pois a movimentação do braço é uma atividade que não agrega valor.",
+                                                                                                          "",
+                                                                                                          "Após essa alteração, o estoque na entrada do MultiProcessor cai para 119 placas, mas a quantidade de pallets expedidos continua em 63, ou seja, há uma restrição mais à frente no processo."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Reduzindo o tempo da manutenção preventiva",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA3_4.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Time Table - \"MAN_PREV_INSPECAO_EMBALAGEM\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "TABLE",
+                                                                                                         "title":  "Table",
+                                                                                                         "lines":  [
+                                                                                                                       "Start: 08:00",
+                                                                                                                       "End: \u003cb\u003e08:15\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A manutenção preventiva passa de 30 para 15 minutos por dia. Ela não deve ser eliminada, pois sem ela as quebras voltariam a acontecer.",
+                                                                                                          "",
+                                                                                                          "Após essa alteração, a quantidade de pallets expedidos passa para 65, já que o MultiProcessor começa a operar às 08:15."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-04",
+                                                              "number":  "04",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 04 - Adicionando um centro de controle para as empilhadeiras (Dispatcher)",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Adicionando o Dispatcher",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA4_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Dispatcher - \"CC_EMP_PALLETS_FINALIZADOS\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Na Library, em Task Executers, arraste um Dispatcher para o modelo, acima da PALETIZACAO."
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "NOME",
+                                                                                                         "title":  "Nome",
+                                                                                                         "lines":  [
+                                                                                                                       "\"CC_EMP_PALLETS_FINALIZADOS\""
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A paletização passa 37% do turno esperando pelo transporte, ou seja, o limite está na capacidade da empilhadeira e não na capacidade de paletização.",
+                                                                                                          "",
+                                                                                                          "Para testar mais de uma empilhadeira, a paletização não pode se comunicar diretamente com uma empilhadeira específica. Quem faz esse controle é o Dispatcher, aqui chamado de CC (Centro de Controle)."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Trocando a porta central da Paletização",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA4_2.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Combiner - \"PALETIZACAO\"",
+                                                                                                 "Dispatcher - \"CC_EMP_PALLETS_FINALIZADOS\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Na PALETIZACAO, em Ports → Central Ports, selecione \"EMP_PALLETS_FINALIZADOS\" e clique no X vermelho para excluir a conexão."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "As conexões estabelecidas neste passo são:",
+                                                                                                          "Conexão com Atalho \"S\" de CC_EMP_PALLETS_FINALIZADOS → PALETIZACAO"
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Alterando o Use Transport da Paletização",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA4_3.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Combiner - \"PALETIZACAO\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "OUTPUT",
+                                                                                                         "title":  "Output",
+                                                                                                         "lines":  [
+                                                                                                                       "Use Transport: [eyedropper.png] → Dispatcher \"CC_EMP_PALLETS_FINALIZADOS\""
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O Dispatcher não transporta nada, quem continua transportando é a empilhadeira. Ele apenas recebe o pedido de transporte."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Posicionando o Dispatcher",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA4_4.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Dispatcher - \"CC_EMP_PALLETS_FINALIZADOS\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "VISUALS",
+                                                                                                         "title":  "Visuals",
+                                                                                                         "lines":  [
+                                                                                                                       "\"CC_EMP_PALLETS_FINALIZADOS\" - [Mid6_small.png] X = 110.00 ; Y = 10.00 ; Z = 0.00"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Conectando o Dispatcher à empilhadeira",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA4_5.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Dispatcher - \"CC_EMP_PALLETS_FINALIZADOS\"",
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "As conexões estabelecidas neste passo são:",
+                                                                                                          "Conexão com Atalho \"A\" de CC_EMP_PALLETS_FINALIZADOS → EMP_PALLETS_FINALIZADOS",
+                                                                                                          "",
+                                                                                                          "Sem essa conexão, o pedido de transporte chega ao Dispatcher, mas não chega à empilhadeira, e os pallets ficam parados na paletização.",
+                                                                                                          "",
+                                                                                                          "Com a conexão feita, o resultado volta a ser o mesmo de antes (65 pallets), pois só mudou a forma de comunicação. Cada nova empilhadeira também precisará ser conectada ao Dispatcher."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-05",
+                                                              "number":  "05",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 05 - Criando as variáveis para o Experimenter",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Criando a tabela de variáveis de entrada",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA5_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Parameters - \"VARIAVEIS_ENTRADA_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Toolbox → [+] → Statistics → Model Parameter Table"
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "TABLE",
+                                                                                                         "title":  "Table",
+                                                                                                         "lines":  [
+                                                                                                                       "Name: \u003cb\u003eQ_EMP_PALLETS_FINALIZADOS\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A variável de entrada é aquela que vamos alterar para testar cenários: neste modelo, a quantidade de empilhadeiras que transportam os pallets finalizados.",
+                                                                                                          "",
+                                                                                                          "Se a tabela for fechada, basta abri-la novamente com dois cliques na Toolbox, em Model Parameter Tables."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Definindo o tipo e a referência da variável de entrada",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA5_2.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Parameters - \"VARIAVEIS_ENTRADA_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "TABLE",
+                                                                                                         "title":  "Table",
+                                                                                                         "lines":  [
+                                                                                                                       "Name: \u003cb\u003eQ_EMP_PALLETS_FINALIZADOS\u003c/b\u003e",
+                                                                                                                       "",
+                                                                                                                       "Value: [down_arrow.bmp]:",
+                                                                                                                       "Type: [down_arrow.bmp] Integer",
+                                                                                                                       "Reference: [eyedropper.png] → Dispatcher \"CC_EMP_PALLETS_FINALIZADOS\" → Delete and Copy Out Objects"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A referência é o Dispatcher, e não a empilhadeira: a cada cenário, o FlexSim copia ou exclui os objetos conectados nas saídas (Out Objects) do centro de controle, ou seja, as empilhadeiras.",
+                                                                                                          "",
+                                                                                                          "O tipo é Integer, pois não existe fração de empilhadeira. Os limites (Lower Bound = 1 e Upper Bound = 10) podem ser mantidos; serão testadas de 1 a 4 empilhadeiras."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Criando a tabela de variáveis de saída",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA5_3.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Performance Measures Tables - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Toolbox → botão direito em Performance Measure Tables → Add Performance Measure Table"
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "TABLE",
+                                                                                                         "title":  "Table",
+                                                                                                         "lines":  [
+                                                                                                                       "Name: \u003cb\u003eQ_PALLETS_ARMAZENADOS\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A tabela REPLICACOES_VALIDACOES, criada anteriormente, continua no modelo."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Definindo a referência da variável de saída",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA5_4.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Performance Measures Tables - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "TABLE",
+                                                                                                         "title":  "Table",
+                                                                                                         "lines":  [
+                                                                                                                       "Name: \u003cb\u003eQ_PALLETS_ARMAZENADOS\u003c/b\u003e",
+                                                                                                                       "",
+                                                                                                                       "Value: [down_arrow.bmp]:",
+                                                                                                                       "Reference: [eyedropper.png] → Rack \"PALLETS_FINALIZADOS\" → Statistics → Input"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Esta é a variável de saída, usada para a tomada de decisão: quantos pallets são armazenados com cada quantidade de empilhadeiras.",
+                                                                                                          "",
+                                                                                                          "Um pallet só conta como armazenado quando entra no Rack, por isso usamos a estatística Input."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-06",
+                                                              "number":  "06",
+                                                              "type":  "results",
+                                                              "title":  "Etapa 06 - Rodando o Experimenter e analisando os resultados",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Criando o experimento",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Toolbox → Experimenter → aba Jobs → [+]"
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "JOBS",
+                                                                                                         "title":  "Jobs",
+                                                                                                         "lines":  [
+                                                                                                                       "Name: \u003cb\u003eCAPACIDADE_ARMAZENAGEM_MODELO_12\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O experimento REPLICACOES_VALIDACOES, criado anteriormente, continua no modelo."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Definindo o parâmetro e os cenários",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_2.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "JOBS",
+                                                                                                         "title":  "Jobs",
+                                                                                                         "lines":  [
+                                                                                                                       "Parameters:",
+                                                                                                                       "[CHECK] VARIAVEIS_ENTRADA_MODELO_12",
+                                                                                                                       "",
+                                                                                                                       "Scenarios:",
+                                                                                                                       "Names:",
+                                                                                                                       "\u003cb\u003e1 EMP_PALLETS_FINALIZADOS\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e2 EMP_PALLETS_FINALIZADOS\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e3 EMP_PALLETS_FINALIZADOS\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e4 EMP_PALLETS_FINALIZADOS\u003c/b\u003e",
+                                                                                                                       "",
+                                                                                                                       "Values \"Q_EMP_PALLETS_FINALIZADOS\":",
+                                                                                                                       "\u003cb\u003e1\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e2\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e3\u003c/b\u003e",
+                                                                                                                       "\u003cb\u003e4\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Serão testadas uma, duas, três ou quatro empilhadeiras para os pallets finalizados."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Ajustando o tempo de simulação e as replicações",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_3.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "JOBS",
+                                                                                                         "title":  "Jobs",
+                                                                                                         "lines":  [
+                                                                                                                       "Warmup Time: \u003cb\u003e0\u003c/b\u003e",
+                                                                                                                       "Stop Time: \u003cb\u003e18:00\u003c/b\u003e",
+                                                                                                                       "Replications per Scenario: \u003cb\u003e5\u003c/b\u003e"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Por padrão, o novo experimento vai das 08:00 às 09:00 (1 hora). Altere o Stop Time para 18:00, para simular o turno completo. Não haverá período de aquecimento (warmup).",
+                                                                                                          "",
+                                                                                                          "Com 4 cenários, 30 replicações em cada um seriam 120 replicações no total. Para ganhar tempo, usamos 5, que são suficientes para esta decisão."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Rodando o experimento",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_4.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Aba Run → Job: CAPACIDADE_ARMAZENAGEM_MODELO_12 → Run → View Results"
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Atenção: antes de clicar em Run, troque o Job. Por padrão, aparece o REPLICACOES_VALIDACOES."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Analisando a quantidade de pallets armazenados",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_5.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Com 1 empilhadeira são armazenados cerca de 65 pallets. Com 2 empilhadeiras, cerca de 106. Com 3 ou 4, continuam cerca de 106.",
+                                                                                                          "",
+                                                                                                          "Com uma empilhadeira, o que restringe o resultado é o transporte até o Rack. A segunda empilhadeira elimina essa restrição, e a restrição passa para etapas anteriores do processo. Por isso, duas empilhadeiras são suficientes.",
+                                                                                                          "",
+                                                                                                          "Entram 2880 placas no sistema e cada pallet leva 20 placas, ou seja, seriam necessários 144 pallets para paletizar todas elas."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Analisando o Lead Time nos cenários",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA6_6.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Performance Measures → LT MÉDIO até saída da embalagem"
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O Lead Time varia pouco entre as replicações (de cerca de 2880 a 2893 segundos) e é igual nos 4 cenários, pois ele é medido até a saída da embalagem, antes do transporte dos pallets.",
+                                                                                                          "",
+                                                                                                          "A única aleatoriedade do modelo é o tempo de montagem, que segue a distribuição empírica criada anteriormente. Os demais tempos são determinísticos."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-07",
+                                                              "number":  "07",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 07 - Salvando o modelo com o Experimenter e removendo o experimento",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Salvando uma cópia do modelo com o Experimenter",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA7_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "File → Save As... → \"MODELO 12 - EXPERIMENTER\" → Salvar"
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Essa cópia preserva as variáveis, os cenários e o experimento criados nas etapas anteriores."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Voltando a salvar como Modelo 12",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA7_2.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "File → Save As... → arquivo \"MODELO 12\" → Salvar → Sim"
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Depois de salvar a cópia, o FlexSim continua com o arquivo \"EXPERIMENTER\" aberto. Salve novamente sobre o arquivo do Modelo 12, que passa a ter as melhorias feitas antes de rodar o experimento, e continue a modelagem nele."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Deletando Experimenter, variáveis de entrada e de saída",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA7_3.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA7_4.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA7_5.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Parameters - \"VARIAVEIS_ENTRADA_MODELO_12\"",
+                                                                                                 "Performance Measures Tables - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\"",
+                                                                                                 "Experimenter - \"CAPACIDADE_ARMAZENAGEM_MODELO_12\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Ao deletar a única tabela de variáveis de entrada, o item Model Parameter Tables também some da Toolbox. Para criar outra, use novamente [+] → Statistics → Model Parameter Table.",
+                                                                                                          "",
+                                                                                                          "O experimento REPLICACOES_VALIDACOES é mantido.",
+                                                                                                          "",
+                                                                                                          "As melhorias do modelo continuam: o experimento foi usado apenas para decidir a quantidade de empilhadeiras."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-08",
+                                                              "number":  "08",
+                                                              "type":  "normal",
+                                                              "title":  "Etapa 08 - Adicionando a segunda empilhadeira",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Voltando ao modo de trabalho",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_1.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Clique em um local vazio do Mapa 3D e, em View Settings, troque \"Presentation Mode\" por \"Working Mode\"."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "O experimento mostrou que duas empilhadeiras são suficientes. No modo de trabalho, os nomes e as conexões voltam a aparecer para fazer a alteração no modelo."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Renomeando a empilhadeira",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_2.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "NOME",
+                                                                                                         "title":  "Nome",
+                                                                                                         "lines":  [
+                                                                                                                       "Transporter - \"EMP_PALLETS_FINALIZADOS_1\""
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Como o modelo passará a ter duas empilhadeiras, a existente recebe o número 1."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Copiando a empilhadeira",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_3.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS_2\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Clique na \"EMP_PALLETS_FINALIZADOS_1\", pressione CTRL+C, clique em um local vazio e afastado do Mapa 3D e pressione CTRL+V."
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "NOME",
+                                                                                                         "title":  "Nome",
+                                                                                                         "lines":  [
+                                                                                                                       "\"EMP_PALLETS_FINALIZADOS_2\""
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A cópia é criada com as configurações da empilhadeira original, inclusive o gatilho On Unload (Travel to an Object) para voltar à \"PALETIZACAO\"."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Conferindo o caminho da cópia",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_4.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS_1\"",
+                                                                                                 "NetworkNode - \"NN1\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "1°: Altere temporariamente a posição Y da \"EMP_PALLETS_FINALIZADOS_1\" para 10, para liberar o acesso ao NetworkNode \"NN1\".",
+                                                                                               "2°: Clique com o botão direito no \"NN1\" e, em Network View Mode, selecione \"Show All\"."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A cópia já aparece ligada ao mesmo caminho da empilhadeira original, portanto não é preciso conectá-la ao \"NN1\"."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Posicionando as duas empilhadeiras",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_5.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS_1\"",
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS_2\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "1°: Volte ao \"Presentation Mode\", clique com o botão direito no \"NN1\" e, em Network View Mode, selecione \"None\".",
+                                                                                               "2°: Retorne a \"EMP_PALLETS_FINALIZADOS_1\" para Y = 0 e posicione a \"EMP_PALLETS_FINALIZADOS_2\"."
+                                                                                           ],
+                                                                                  "properties":  [
+                                                                                                     {
+                                                                                                         "key":  "VISUALS",
+                                                                                                         "title":  "Visuals",
+                                                                                                         "lines":  [
+                                                                                                                       "\"EMP_PALLETS_FINALIZADOS_1\" - [Mid6_small.png] X = 105.00 ; Y = 0.00 ; Z = 0.00",
+                                                                                                                       "\"EMP_PALLETS_FINALIZADOS_2\" - [Mid6_small.png] X = 115.00 ; Y = 0.00 ; Z = 0.00"
+                                                                                                                   ]
+                                                                                                     }
+                                                                                                 ],
+                                                                                  "observacoes":  [
+
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Testando antes da conexão",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_6.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Clique em Reset e depois em Run."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A quantidade expedida continua em 65 pallets, pois o Dispatcher \"CC_EMP_PALLETS_FINALIZADOS\" ainda envia tarefas apenas para a empilhadeira 1. A cópia trouxe as configurações e o caminho, mas não a ligação com o centro de controle."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Conectando a empilhadeira 2 ao centro de controle",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_7.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Dispatcher - \"CC_EMP_PALLETS_FINALIZADOS\"",
+                                                                                                 "Transporter - \"EMP_PALLETS_FINALIZADOS_2\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "As conexões estabelecidas neste passo são:",
+                                                                                                          "Conexão com Atalho \"A\" de CC_EMP_PALLETS_FINALIZADOS → EMP_PALLETS_FINALIZADOS_2",
+                                                                                                          "",
+                                                                                                          "Se a conexão não for criada na primeira tentativa, repita o procedimento. Confira em Ports → Output Ports do Dispatcher se aparecem as duas empilhadeiras."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Analisando as duas empilhadeiras",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_8.gif",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+                                                                                               "Clique em Reset e Run. Depois, no gráfico de estados do Dashboard, selecione cada empilhadeira e passe o mouse sobre o trecho vermelho (Idle)."
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "A quantidade expedida passou de 65 para 106 pallets. As duas empilhadeiras ainda têm ociosidade (23,25% e 23,81%), portanto não é necessária uma terceira."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              },
+                                                                              {
+                                                                                  "title":  "Identificando o novo gargalo",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_ETAPA8_9.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+
+                                                                                              ],
+                                                                                  "objeto":  [
+                                                                                                 "Combiner - \"PALETIZACAO\""
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Nada é alterado neste passo. A capacidade agora é limitada pela \"PALETIZACAO\" (Process Time = 240 s), que não consegue paletizar mais do que 106 pallets no turno, por isso ainda há grande estoque de placas. Conforme dito em vídeo, o Modelo 13 vai estudar o impacto de reduzir esse tempo de ciclo, com Experimenter e otimização."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ]
+                                                          },
+                                                          {
+                                                              "id":  "modelo-12-etapa-09",
+                                                              "number":  "09",
+                                                              "type":  "results",
+                                                              "title":  "Etapa 09 - Resultados",
+                                                              "columns":  [
+                                                                              {
+                                                                                  "title":  "Validando o modelo simulado.",
+                                                                                  "prints":  [
+                                                                                                 {
+                                                                                                     "file":  "AULA6_MODELO12_RESULTADOS_1.png",
+                                                                                                     "w":  1820,
+                                                                                                     "h":  900
+                                                                                                 }
+                                                                                             ],
+                                                                                  "roteiro":  [
+                                                                                                  "Saída do modelo = 106 pallets = 106 * 20 = 2120 unidades",
+                                                                                                  "LT médio até a saída da embalagem = 2880.06 s",
+                                                                                                  "LT médio por modelo: Modelo 1 = 2917.22 s ; Modelo 2 = 2843.10 s"
+                                                                                              ],
+                                                                                  "objeto":  [
+
+                                                                                             ],
+                                                                                  "caminho":  [
+
+                                                                                              ],
+                                                                                  "acao":  [
+
+                                                                                           ],
+                                                                                  "properties":  [
+
+                                                                                                 ],
+                                                                                  "observacoes":  [
+                                                                                                      [
+                                                                                                          "Conforme dito em vídeo, pode haver uma pequena divergência no Lead Time, que é mais sensível a pequenas diferenças na modelagem. Ao finalizar, salve o modelo."
+                                                                                                      ]
+                                                                                                  ]
+                                                                              }
+                                                                          ],
+                                                              "results":  {
+                                                                              "throughput":  "2120",
+                                                                              "processing":  [
+
+                                                                                             ],
+                                                                              "raw":  "Saída do modelo = 106 pallets = 106 * 20 = 2120 unidades\nLT médio até a saída da embalagem = 2880.06 s\nLT médio por modelo: Modelo 1 = 2917.22 s ; Modelo 2 = 2843.10 s\nConforme dito em vídeo, pode haver uma pequena divergência no Lead Time, que é mais sensível a pequenas diferenças na modelagem. Ao finalizar, salve o modelo."
+                                                                          }
+                                                          }
+                                                      ],
+                                           "layout":  {
+                                                          "objects":  [
+                                                                          {
+                                                                              "name":  "PLACAS_IMPRESSAS",
+                                                                              "type":  "Queue",
+                                                                              "x":  30,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-03-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "IMPRESSORA_2",
+                                                                              "type":  "Processor",
+                                                                              "x":  20,
+                                                                              "y":  -3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  4,
+                                                                              "sy":  3,
+                                                                              "stageId":  "modelo-01-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "COMPONENTES_CILINDROS_VAZIOS",
+                                                                              "type":  "Queue",
+                                                                              "x":  70,
+                                                                              "y":  -10,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-05-etapa-03",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "SAIDAS_CLIENTES",
+                                                                              "type":  "Sink",
+                                                                              "x":  140,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  1.06,
+                                                                              "sy":  1.06,
+                                                                              "stageId":  "modelo-09-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_ACABADAS",
+                                                                              "type":  "Queue",
+                                                                              "x":  75,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-07-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "DP_0",
+                                                                              "type":  "Decision Point",
+                                                                              "x":  42.5,
+                                                                              "y":  0.2,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-03-etapa-06",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_TESTE_1",
+                                                                              "type":  "Operator",
+                                                                              "x":  40,
+                                                                              "y":  6,
+                                                                              "rot":  270,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-11-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "MONTAGEM",
+                                                                              "type":  "Combiner",
+                                                                              "x":  60,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  4.02,
+                                                                              "sy":  3.01,
+                                                                              "stageId":  "modelo-05-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "CONVEYOR_modelo-04-etapa-04_Adicionando_e_configurando_objeto",
+                                                                              "type":  "Conveyor",
+                                                                              "x1":  20,
+                                                                              "y1":  -19.5,
+                                                                              "x2":  20,
+                                                                              "y2":  -12,
+                                                                              "stageId":  "modelo-04-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_ACABAMENTO",
+                                                                              "type":  "Operator",
+                                                                              "x":  70,
+                                                                              "y":  2.5,
+                                                                              "rot":  0,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-12-etapa-02",
+                                                                              "isNew":  true
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_IMPRESSAS_APROVADAS",
+                                                                              "type":  "Queue",
+                                                                              "x":  50,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-05-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_EMBALADAS_MOD_1",
+                                                                              "type":  "Queue",
+                                                                              "x":  85,
+                                                                              "y":  1,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-07-etapa-03",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PALLETS_FINALIZADOS",
+                                                                              "type":  "Rack",
+                                                                              "x":  120,
+                                                                              "y":  0,
+                                                                              "rot":  270,
+                                                                              "sx":  25,
+                                                                              "sy":  1.5,
+                                                                              "stageId":  "modelo-09-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "CONVEYOR_modelo-03-etapa-05_Adicionando_e_configurando_objeto_(Esteira_reprovados)",
+                                                                              "type":  "Conveyor",
+                                                                              "x1":  45,
+                                                                              "y1":  -0.5,
+                                                                              "x2":  45,
+                                                                              "y2":  -16.5,
+                                                                              "stageId":  "modelo-03-etapa-05",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "DP_1",
+                                                                              "type":  "Decision Point",
+                                                                              "x":  45,
+                                                                              "y":  -1.5,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-03-etapa-06",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "NN1",
+                                                                              "type":  "NetworkNode",
+                                                                              "x":  105,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-08-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "EMP_PALLETS_FINALIZADOS_1",
+                                                                              "type":  null,
+                                                                              "x":  105,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  null,
+                                                                              "sy":  null,
+                                                                              "stageId":  "modelo-12-etapa-08",
+                                                                              "isNew":  true
+                                                                          },
+                                                                          {
+                                                                              "name":  "CHEGADA_PLACAS_VIRGENS",
+                                                                              "type":  "Source",
+                                                                              "x":  0,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  1.06,
+                                                                              "sy":  1.06,
+                                                                              "stageId":  "modelo-01-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "EMP_PALLETS_FINALIZADOS_2",
+                                                                              "type":  null,
+                                                                              "x":  115,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  null,
+                                                                              "sy":  null,
+                                                                              "stageId":  "modelo-12-etapa-08",
+                                                                              "isNew":  true
+                                                                          },
+                                                                          {
+                                                                              "name":  "CONVEYOR_modelo-03-etapa-05_Adicionando_e_configurando_objeto_(Esteira_aprovados)",
+                                                                              "type":  "Conveyor",
+                                                                              "x1":  42,
+                                                                              "y1":  0,
+                                                                              "x2":  48,
+                                                                              "y2":  0,
+                                                                              "stageId":  "modelo-03-etapa-05",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_VIRGENS",
+                                                                              "type":  "Queue",
+                                                                              "x":  10,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-01-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "TESTE_1",
+                                                                              "type":  "Processor",
+                                                                              "x":  40,
+                                                                              "y":  3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  4,
+                                                                              "sy":  3,
+                                                                              "stageId":  "modelo-11-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_MONTAGEM",
+                                                                              "type":  "Operator",
+                                                                              "x":  60,
+                                                                              "y":  2.5,
+                                                                              "rot":  270,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-12-etapa-02",
+                                                                              "isNew":  true
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_TESTE_2",
+                                                                              "type":  "Operator",
+                                                                              "x":  40,
+                                                                              "y":  -1,
+                                                                              "rot":  0,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-11-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "FILA_PALLETS_VAZIOS",
+                                                                              "type":  "Queue",
+                                                                              "x":  100,
+                                                                              "y":  -4,
+                                                                              "rot":  90,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-08-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "TESTE_2",
+                                                                              "type":  "Processor",
+                                                                              "x":  40,
+                                                                              "y":  -3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  4,
+                                                                              "sy":  3,
+                                                                              "stageId":  "modelo-11-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "NN2",
+                                                                              "type":  "NetworkNode",
+                                                                              "x":  110,
+                                                                              "y":  -3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-08-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "CONVEYOR_modelo-03-etapa-07_Adicionando_e_configurando_objetos_(Esteira_horizontal)",
+                                                                              "type":  "Conveyor",
+                                                                              "x1":  43,
+                                                                              "y1":  -20,
+                                                                              "x2":  12,
+                                                                              "y2":  -20,
+                                                                              "stageId":  "modelo-03-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "CC_EMP_PALLETS_FINALIZADOS",
+                                                                              "type":  null,
+                                                                              "x":  110,
+                                                                              "y":  10,
+                                                                              "rot":  0,
+                                                                              "sx":  null,
+                                                                              "sy":  null,
+                                                                              "stageId":  "modelo-12-etapa-04",
+                                                                              "isNew":  true
+                                                                          },
+                                                                          {
+                                                                              "name":  "CHEGADAS_PALLETS",
+                                                                              "type":  "Source",
+                                                                              "x":  100,
+                                                                              "y":  -20,
+                                                                              "rot":  90,
+                                                                              "sx":  1.06,
+                                                                              "sy":  1.06,
+                                                                              "stageId":  "modelo-08-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "INSPECAO_EMBALAGEM",
+                                                                              "type":  "MultiProcessor",
+                                                                              "x":  80,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  5,
+                                                                              "sy":  3.08,
+                                                                              "stageId":  "modelo-07-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_EMBALADAS_MOD_2",
+                                                                              "type":  "Queue",
+                                                                              "x":  85,
+                                                                              "y":  -1,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-07-etapa-03",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PALETIZACAO",
+                                                                              "type":  "Combiner",
+                                                                              "x":  100,
+                                                                              "y":  1,
+                                                                              "rot":  0,
+                                                                              "sx":  4,
+                                                                              "sy":  6,
+                                                                              "stageId":  "modelo-09-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "NN4",
+                                                                              "type":  "NetworkNode",
+                                                                              "x":  110,
+                                                                              "y":  3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-08-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_IMPRESSAS_REPROVADAS",
+                                                                              "type":  "Queue",
+                                                                              "x":  10,
+                                                                              "y":  -20,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-03-etapa-07",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "DP_3",
+                                                                              "type":  "Decision Point",
+                                                                              "x":  20,
+                                                                              "y":  -17.5,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-04-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "NN3",
+                                                                              "type":  "NetworkNode",
+                                                                              "x":  115,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-08-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "IMPRESSORA_1",
+                                                                              "type":  "Processor",
+                                                                              "x":  20,
+                                                                              "y":  3.5,
+                                                                              "rot":  0,
+                                                                              "sx":  4,
+                                                                              "sy":  3,
+                                                                              "stageId":  "modelo-01-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_IMPRESSORA_2",
+                                                                              "type":  "Operator",
+                                                                              "x":  20,
+                                                                              "y":  -1,
+                                                                              "rot":  270,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-02-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "DP_2",
+                                                                              "type":  "Decision Point",
+                                                                              "x":  22,
+                                                                              "y":  -20,
+                                                                              "rot":  0,
+                                                                              "sx":  0.01,
+                                                                              "sy":  0.01,
+                                                                              "stageId":  "modelo-04-etapa-04",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "ACABAMENTO",
+                                                                              "type":  "Separator",
+                                                                              "x":  70,
+                                                                              "y":  0,
+                                                                              "rot":  0,
+                                                                              "sx":  4.02,
+                                                                              "sy":  3.01,
+                                                                              "stageId":  "modelo-05-etapa-03",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "COMPONENTES_CILINDROS_CHEIOS",
+                                                                              "type":  "Queue",
+                                                                              "x":  60,
+                                                                              "y":  -10,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-05-etapa-02",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "COMPONENTES_CILINDROS_CHEIOS_MOD_2",
+                                                                              "type":  "Queue",
+                                                                              "x":  63,
+                                                                              "y":  -10,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-06-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "OPERADOR_IMPRESSORA_1",
+                                                                              "type":  "Operator",
+                                                                              "x":  20,
+                                                                              "y":  6,
+                                                                              "rot":  270,
+                                                                              "sx":  0.4,
+                                                                              "sy":  0.58,
+                                                                              "stageId":  "modelo-02-etapa-01",
+                                                                              "isNew":  false
+                                                                          },
+                                                                          {
+                                                                              "name":  "PLACAS_IMPRESSAS_REFUGADAS",
+                                                                              "type":  "Queue",
+                                                                              "x":  20,
+                                                                              "y":  -10,
+                                                                              "rot":  0,
+                                                                              "sx":  2,
+                                                                              "sy":  2,
+                                                                              "stageId":  "modelo-04-etapa-04",
+                                                                              "isNew":  false
+                                                                          }
+                                                                      ]
+                                                      },
+                                           "roteiroFile":  null
                                        }
                                    ]
                     }
@@ -11640,13 +13495,14 @@
                      },
                      {
                          "type":  "Operator",
-                         "count":  5,
+                         "count":  6,
                          "stages":  [
                                         "modelo-02-etapa-02",
                                         "modelo-02-etapa-01",
                                         "modelo-05-etapa-03",
                                         "modelo-90-etapa-02",
-                                        "modelo-11-etapa-07"
+                                        "modelo-11-etapa-07",
+                                        "modelo-12-etapa-02"
                                     ]
                      },
                      {
@@ -11716,6 +13572,12 @@
                  ],
     "shortcuts":  [
                       {
+                          "key":  "S",
+                          "contexts":  [
+                                           "modelo-04-etapa-02"
+                                       ]
+                      },
+                      {
                           "key":  "Q",
                           "contexts":  [
                                            "modelo-03-etapa-01",
@@ -11724,13 +13586,20 @@
                                        ]
                       },
                       {
-                          "key":  "Shift + clique",
+                          "key":  "Ctrl+C / Ctrl+V",
                           "contexts":  [
-                                           "modelo-04-etapa-02"
+                                           "modelo-12-etapa-08"
                                        ]
                       },
                       {
-                          "key":  "S",
+                          "key":  "Ctrl + clique",
+                          "contexts":  [
+                                           "modelo-04-etapa-02",
+                                           "modelo-12-etapa-08"
+                                       ]
+                      },
+                      {
+                          "key":  "Shift + clique",
                           "contexts":  [
                                            "modelo-04-etapa-02"
                                        ]
@@ -11749,12 +13618,6 @@
                                            "modelo-05-etapa-03",
                                            "modelo-06-etapa-01",
                                            "modelo-08-etapa-04"
-                                       ]
-                      },
-                      {
-                          "key":  "Ctrl + clique",
-                          "contexts":  [
-                                           "modelo-04-etapa-02"
                                        ]
                       }
                   ],

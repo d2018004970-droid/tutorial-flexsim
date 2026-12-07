@@ -4017,7 +4017,7 @@ Operator - "MOVIMENTADOR_2" (REMOVIDO)
 [UNCHECK] Use Transport
 
 [OBSERVACAO]
-Na imagem 4 deste passo, veja que não deleta-se o Operator conectado à Porta Central de cada Impressora, isso se dá pois eles ainda vão executar uma atividade nestes Processors, que no caso é o Process Time, ou seja, vão operar a máquina, mas não realização mais o transporte saindo da máquina.
+Na imagem 4 deste passo, veja que não deleta-se o Operator conectado à Porta Central de cada Impressora, isso se dá pois eles ainda vão executar uma atividade nestes Processors, que no caso é o Process Time, ou seja, vão operar a máquina, mas não realizarão mais o transporte saindo da máquina.
 
 Diferente do que foi feito com os Outputs dos estoques de placas virgens e reprovadas, em que os Operators eram responsáveis somente pelo transporte.
 [FIM_COLUNA]
@@ -4333,5 +4333,695 @@ Saída do modelo = 30 pallets = 30 * 20 = 600 unidades
 Conforme dito em vídeo, não podem haver valores um pouco diferentes quando ao LeadTime, mas devem ainda ser próximos dos exibidos na imagem, no entanto, a quantidade de Pallets expedidos segue a mesma.
 [FIM_COLUNA]
 
+### 6.2) Modelo 12
+[ETAPA] Etapa 01 - Aproximando o estoque de placas aprovadas, montagem e acabamento
+[COLUNA]
+[TITULO]
+Desabilitando Use Transports do Outputs dos objetos
 
+[PRINT]
+AULA6_MODELO12_ETAPA1_1.png
+[PRINT]
+AULA6_MODELO12_ETAPA1_2.png
 
+[OBJETO]
+Queue - "PLACAS_IMPRESSAS_APROVADAS"
+Combiner - "MONTAGEM"
+
+[PROPERTIES]
+[OUTPUT]
+[UNCHECK] Use Transport
+
+[OBSERVACAO]
+Na imagem 2 deste passo, veja que não deleta-se o Operator conectado à Porta Central da Montagem, isso se dá pois ele ainda vai executar uma atividade neste Combiner, que no caso é o Process Time, ou seja, vai operar a máquina, mas não realizará mais o transporte saindo da máquina.
+
+Diferente do que foi feito com o Output do estoque de placas aprovadas, em que o Operator era responsável somente pelo transporte.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 02 - Novo operador para o Acabamento
+[COLUNA]
+[TITULO]
+Renomeando operador da Montagem
+[PRINT]
+AULA6_MODELO12_ETAPA2_1.png
+
+[OBJETO]
+Operator - "OPERADOR_MONTAGEM_ACABAMENTO"
+
+[PROPERTIES]
+[NOME]
+Operator - "OPERADOR_MONTAGEM"
+
+[OBSERVACAO]
+O operador da Montagem foi renomeado para OPERADOR_MONTAGEM, pois o mesmo operador vai operar apenas a Montagem e não mais o Acabamento, ou seja, vai executar o Process Time somente do Combiner "MONTAGEM".
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Adicionando operador para o Acabamento
+
+[PRINT]
+AULA6_MODELO12_ETAPA2_2.png
+[PRINT]
+AULA6_MODELO12_ETAPA2_3.png
+
+[OBJETO]
+Operator - "OPERADOR_ACABAMENTO"
+Separator - "ACABAMENTO"
+
+[PROPERTIES]
+[NOME]
+"OPERADOR_ACABAMENTO"
+[VISUALS]
+"OPERADOR_ACABAMENTO" - [Mid6_small.png] X = 70.00 ; Y = 2.50 ; Z = 0.00
+[PROCESSOR]
+"ACABAMENTO" - Operator: [eyedropper.png] → Operator “OPERADOR_ACABAMENTO”
+
+[OBSERVACAO]
+As conexões estabelecidas neste passo são:
+Conexão com Atalho "S" de OPERADOR_ACABAMENTO → ACABAMENTO
+[FIM_COLUNA]
+
+[ETAPA] Etapa 03 - Reduzindo as perdas na Inspeção e Embalagem
+[COLUNA]
+[TITULO]
+Desabilitando as manutenções corretivas
+
+[PRINT]
+AULA6_MODELO12_ETAPA3_1.gif
+
+[OBJETO]
+MTBF MTTR - "MTBF_MTTR_INSPECAO_EMBALAGEM"
+
+[ACAO_MOUSE]
+Na Toolbox, em MTBF MTTR, clique com o botão direito em "MTBF_MTTR_INSPECAO_EMBALAGEM" e desmarque a opção Enabled.
+
+[OBSERVACAO]
+Com a manutenção preventiva sendo executada, a expectativa é de que não ocorram mais as corretivas emergenciais (das 10h às 11h). Os parâmetros da tabela não precisam ser alterados, basta desabilitá-la.
+
+Após essa alteração, o estoque na entrada do MultiProcessor cai para 1131 placas e a quantidade de pallets expedidos passa para 62.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Reduzindo o tempo de inspeção
+
+[PRINT]
+AULA6_MODELO12_ETAPA3_2.gif
+
+[OBJETO]
+MultiProcessor - "INSPECAO_EMBALAGEM"
+
+[PROPERTIES]
+[MULTIPROCESSOR]
+1 - INSPECAO
+Process Time: <b>2</b> (s)
+
+[OBSERVACAO]
+O tempo da inspeção passa de 4 para 2 segundos. A EMBALAGEM continua com 4 segundos.
+
+Após essa alteração, o estoque na entrada do MultiProcessor cai para 890 placas e a quantidade de pallets expedidos passa para 63.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Acelerando o movimento do braço robótico
+
+[PRINT]
+AULA6_MODELO12_ETAPA3_3.gif
+
+[OBJETO]
+Robot - "ROBO_INSPECAO_EMBALAGEM"
+
+[PROPERTIES]
+[ROBOT]
+Move Time: <b>1</b> (s)
+
+[OBSERVACAO]
+O Move Time passa de 2 para 1 segundo, pois a movimentação do braço é uma atividade que não agrega valor.
+
+Após essa alteração, o estoque na entrada do MultiProcessor cai para 119 placas, mas a quantidade de pallets expedidos continua em 63, ou seja, há uma restrição mais à frente no processo.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Reduzindo o tempo da manutenção preventiva
+
+[PRINT]
+AULA6_MODELO12_ETAPA3_4.gif
+
+[OBJETO]
+Time Table - "MAN_PREV_INSPECAO_EMBALAGEM"
+
+[PROPERTIES]
+[TABLE]
+Start: 08:00
+End: <b>08:15</b>
+
+[OBSERVACAO]
+A manutenção preventiva passa de 30 para 15 minutos por dia. Ela não deve ser eliminada, pois sem ela as quebras voltariam a acontecer.
+
+Após essa alteração, a quantidade de pallets expedidos passa para 65, já que o MultiProcessor começa a operar às 08:15.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 04 - Adicionando um centro de controle para as empilhadeiras (Dispatcher)
+[COLUNA]
+[TITULO]
+Adicionando o Dispatcher
+
+[PRINT]
+AULA6_MODELO12_ETAPA4_1.gif
+
+[OBJETO]
+Dispatcher - "CC_EMP_PALLETS_FINALIZADOS"
+
+[ACAO_MOUSE]
+Na Library, em Task Executers, arraste um Dispatcher para o modelo, acima da PALETIZACAO.
+
+[PROPERTIES]
+[NOME]
+"CC_EMP_PALLETS_FINALIZADOS"
+
+[OBSERVACAO]
+A paletização passa 37% do turno esperando pelo transporte, ou seja, o limite está na capacidade da empilhadeira e não na capacidade de paletização.
+
+Para testar mais de uma empilhadeira, a paletização não pode se comunicar diretamente com uma empilhadeira específica. Quem faz esse controle é o Dispatcher, aqui chamado de CC (Centro de Controle).
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Trocando a porta central da Paletização
+
+[PRINT]
+AULA6_MODELO12_ETAPA4_2.gif
+
+[OBJETO]
+Combiner - "PALETIZACAO"
+Dispatcher - "CC_EMP_PALLETS_FINALIZADOS"
+
+[ACAO_MOUSE]
+Na PALETIZACAO, em Ports → Central Ports, selecione "EMP_PALLETS_FINALIZADOS" e clique no X vermelho para excluir a conexão.
+
+[OBSERVACAO]
+As conexões estabelecidas neste passo são:
+Conexão com Atalho "S" de CC_EMP_PALLETS_FINALIZADOS → PALETIZACAO
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Alterando o Use Transport da Paletização
+
+[PRINT]
+AULA6_MODELO12_ETAPA4_3.gif
+
+[OBJETO]
+Combiner - "PALETIZACAO"
+
+[PROPERTIES]
+[OUTPUT]
+Use Transport: [eyedropper.png] → Dispatcher "CC_EMP_PALLETS_FINALIZADOS"
+
+[OBSERVACAO]
+O Dispatcher não transporta nada, quem continua transportando é a empilhadeira. Ele apenas recebe o pedido de transporte.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Posicionando o Dispatcher
+
+[PRINT]
+AULA6_MODELO12_ETAPA4_4.png
+
+[OBJETO]
+Dispatcher - "CC_EMP_PALLETS_FINALIZADOS"
+
+[PROPERTIES]
+[VISUALS]
+"CC_EMP_PALLETS_FINALIZADOS" - [Mid6_small.png] X = 110.00 ; Y = 10.00 ; Z = 0.00
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Conectando o Dispatcher à empilhadeira
+
+[PRINT]
+AULA6_MODELO12_ETAPA4_5.gif
+
+[OBJETO]
+Dispatcher - "CC_EMP_PALLETS_FINALIZADOS"
+Transporter - "EMP_PALLETS_FINALIZADOS"
+
+[OBSERVACAO]
+As conexões estabelecidas neste passo são:
+Conexão com Atalho "A" de CC_EMP_PALLETS_FINALIZADOS → EMP_PALLETS_FINALIZADOS
+
+Sem essa conexão, o pedido de transporte chega ao Dispatcher, mas não chega à empilhadeira, e os pallets ficam parados na paletização.
+
+Com a conexão feita, o resultado volta a ser o mesmo de antes (65 pallets), pois só mudou a forma de comunicação. Cada nova empilhadeira também precisará ser conectada ao Dispatcher.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 05 - Criando as variáveis para o Experimenter
+[COLUNA]
+[TITULO]
+Criando a tabela de variáveis de entrada
+
+[PRINT]
+AULA6_MODELO12_ETAPA5_1.gif
+
+[OBJETO]
+Parameters - "VARIAVEIS_ENTRADA_MODELO_12"
+
+[ACAO_MOUSE]
+Toolbox → [+] → Statistics → Model Parameter Table
+
+[PROPERTIES]
+[TABLE]
+Name: <b>Q_EMP_PALLETS_FINALIZADOS</b>
+
+[OBSERVACAO]
+A variável de entrada é aquela que vamos alterar para testar cenários: neste modelo, a quantidade de empilhadeiras que transportam os pallets finalizados.
+
+Se a tabela for fechada, basta abri-la novamente com dois cliques na Toolbox, em Model Parameter Tables.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Definindo o tipo e a referência da variável de entrada
+
+[PRINT]
+AULA6_MODELO12_ETAPA5_2.gif
+
+[OBJETO]
+Parameters - "VARIAVEIS_ENTRADA_MODELO_12"
+
+[PROPERTIES]
+[TABLE]
+Name: <b>Q_EMP_PALLETS_FINALIZADOS</b>
+
+Value: [down_arrow.bmp]:
+Type: [down_arrow.bmp] Integer
+Reference: [eyedropper.png] → Dispatcher "CC_EMP_PALLETS_FINALIZADOS" → Delete and Copy Out Objects
+
+[OBSERVACAO]
+A referência é o Dispatcher, e não a empilhadeira: a cada cenário, o FlexSim copia ou exclui os objetos conectados nas saídas (Out Objects) do centro de controle, ou seja, as empilhadeiras.
+
+O tipo é Integer, pois não existe fração de empilhadeira. Os limites (Lower Bound = 1 e Upper Bound = 10) podem ser mantidos; serão testadas de 1 a 4 empilhadeiras.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Criando a tabela de variáveis de saída
+
+[PRINT]
+AULA6_MODELO12_ETAPA5_3.gif
+
+[OBJETO]
+Performance Measures Tables - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[ACAO_MOUSE]
+Toolbox → botão direito em Performance Measure Tables → Add Performance Measure Table
+
+[PROPERTIES]
+[TABLE]
+Name: <b>Q_PALLETS_ARMAZENADOS</b>
+
+[OBSERVACAO]
+A tabela REPLICACOES_VALIDACOES, criada anteriormente, continua no modelo.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Definindo a referência da variável de saída
+
+[PRINT]
+AULA6_MODELO12_ETAPA5_4.gif
+
+[OBJETO]
+Performance Measures Tables - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[PROPERTIES]
+[TABLE]
+Name: <b>Q_PALLETS_ARMAZENADOS</b>
+
+Value: [down_arrow.bmp]:
+Reference: [eyedropper.png] → Rack "PALLETS_FINALIZADOS" → Statistics → Input
+
+[OBSERVACAO]
+Esta é a variável de saída, usada para a tomada de decisão: quantos pallets são armazenados com cada quantidade de empilhadeiras.
+
+Um pallet só conta como armazenado quando entra no Rack, por isso usamos a estatística Input.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 06 - Rodando o Experimenter e analisando os resultados
+[COLUNA]
+[TITULO]
+Criando o experimento
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_1.gif
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[ACAO_MOUSE]
+Toolbox → Experimenter → aba Jobs → [+]
+
+[PROPERTIES]
+[JOBS]
+Name: <b>CAPACIDADE_ARMAZENAGEM_MODELO_12</b>
+
+[OBSERVACAO]
+O experimento REPLICACOES_VALIDACOES, criado anteriormente, continua no modelo.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Definindo o parâmetro e os cenários
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_2.gif
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[PROPERTIES]
+[JOBS]
+Parameters:
+[CHECK] VARIAVEIS_ENTRADA_MODELO_12
+
+Scenarios:
+Names:
+<b>1 EMP_PALLETS_FINALIZADOS</b>
+<b>2 EMP_PALLETS_FINALIZADOS</b>
+<b>3 EMP_PALLETS_FINALIZADOS</b>
+<b>4 EMP_PALLETS_FINALIZADOS</b>
+
+Values "Q_EMP_PALLETS_FINALIZADOS":
+<b>1</b>
+<b>2</b>
+<b>3</b>
+<b>4</b>
+
+[OBSERVACAO]
+Serão testadas uma, duas, três ou quatro empilhadeiras para os pallets finalizados.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Ajustando o tempo de simulação e as replicações
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_3.png
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[PROPERTIES]
+[JOBS]
+Warmup Time: <b>0</b>
+Stop Time: <b>18:00</b>
+Replications per Scenario: <b>5</b>
+
+[OBSERVACAO]
+Por padrão, o novo experimento vai das 08:00 às 09:00 (1 hora). Altere o Stop Time para 18:00, para simular o turno completo. Não haverá período de aquecimento (warmup).
+
+Com 4 cenários, 30 replicações em cada um seriam 120 replicações no total. Para ganhar tempo, usamos 5, que são suficientes para esta decisão.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Rodando o experimento
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_4.gif
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[ACAO_MOUSE]
+Aba Run → Job: CAPACIDADE_ARMAZENAGEM_MODELO_12 → Run → View Results
+
+[OBSERVACAO]
+Atenção: antes de clicar em Run, troque o Job. Por padrão, aparece o REPLICACOES_VALIDACOES.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Analisando a quantidade de pallets armazenados
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_5.gif
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[OBSERVACAO]
+Com 1 empilhadeira são armazenados cerca de 65 pallets. Com 2 empilhadeiras, cerca de 106. Com 3 ou 4, continuam cerca de 106.
+
+Com uma empilhadeira, o que restringe o resultado é o transporte até o Rack. A segunda empilhadeira elimina essa restrição, e a restrição passa para etapas anteriores do processo. Por isso, duas empilhadeiras são suficientes.
+
+Entram 2880 placas no sistema e cada pallet leva 20 placas, ou seja, seriam necessários 144 pallets para paletizar todas elas.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Analisando o Lead Time nos cenários
+
+[PRINT]
+AULA6_MODELO12_ETAPA6_6.png
+
+[OBJETO]
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[ACAO_MOUSE]
+Performance Measures → LT MÉDIO até saída da embalagem
+
+[OBSERVACAO]
+O Lead Time varia pouco entre as replicações (de cerca de 2880 a 2893 segundos) e é igual nos 4 cenários, pois ele é medido até a saída da embalagem, antes do transporte dos pallets.
+
+A única aleatoriedade do modelo é o tempo de montagem, que segue a distribuição empírica criada anteriormente. Os demais tempos são determinísticos.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 07 - Salvando o modelo com o Experimenter e removendo o experimento
+[COLUNA]
+[TITULO]
+Salvando uma cópia do modelo com o Experimenter
+
+[PRINT]
+AULA6_MODELO12_ETAPA7_1.gif
+
+[ACAO_MOUSE]
+File → Save As... → "MODELO 12 - EXPERIMENTER" → Salvar
+
+[OBSERVACAO]
+Essa cópia preserva as variáveis, os cenários e o experimento criados nas etapas anteriores.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Voltando a salvar como Modelo 12
+
+[PRINT]
+AULA6_MODELO12_ETAPA7_2.gif
+
+[ACAO_MOUSE]
+File → Save As... → arquivo "MODELO 12" → Salvar → Sim
+
+[OBSERVACAO]
+Depois de salvar a cópia, o FlexSim continua com o arquivo "EXPERIMENTER" aberto. Salve novamente sobre o arquivo do Modelo 12, que passa a ter as melhorias feitas antes de rodar o experimento, e continue a modelagem nele.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Deletando Experimenter, variáveis de entrada e de saída
+
+[PRINT]
+AULA6_MODELO12_ETAPA7_3.png
+[PRINT]
+AULA6_MODELO12_ETAPA7_4.png
+[PRINT]
+AULA6_MODELO12_ETAPA7_5.gif
+
+[OBJETO]
+Parameters - "VARIAVEIS_ENTRADA_MODELO_12"
+Performance Measures Tables - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+Experimenter - "CAPACIDADE_ARMAZENAGEM_MODELO_12"
+
+[OBSERVACAO]
+Ao deletar a única tabela de variáveis de entrada, o item Model Parameter Tables também some da Toolbox. Para criar outra, use novamente [+] → Statistics → Model Parameter Table.
+
+O experimento REPLICACOES_VALIDACOES é mantido.
+
+As melhorias do modelo continuam: o experimento foi usado apenas para decidir a quantidade de empilhadeiras.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 08 - Adicionando a segunda empilhadeira
+[COLUNA]
+[TITULO]
+Voltando ao modo de trabalho
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_1.gif
+
+[ACAO_MOUSE]
+Clique em um local vazio do Mapa 3D e, em View Settings, troque "Presentation Mode" por "Working Mode".
+
+[OBSERVACAO]
+O experimento mostrou que duas empilhadeiras são suficientes. No modo de trabalho, os nomes e as conexões voltam a aparecer para fazer a alteração no modelo.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Renomeando a empilhadeira
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_2.png
+
+[OBJETO]
+Transporter - "EMP_PALLETS_FINALIZADOS"
+
+[PROPERTIES]
+[NOME]
+Transporter - "EMP_PALLETS_FINALIZADOS_1"
+
+[OBSERVACAO]
+Como o modelo passará a ter duas empilhadeiras, a existente recebe o número 1.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Copiando a empilhadeira
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_3.gif
+
+[OBJETO]
+Transporter - "EMP_PALLETS_FINALIZADOS_2"
+
+[PROPERTIES]
+[NOME]
+"EMP_PALLETS_FINALIZADOS_2"
+
+[ACAO_MOUSE]
+Clique na "EMP_PALLETS_FINALIZADOS_1", pressione CTRL+C, clique em um local vazio e afastado do Mapa 3D e pressione CTRL+V.
+
+[OBSERVACAO]
+A cópia é criada com as configurações da empilhadeira original, inclusive o gatilho On Unload (Travel to an Object) para voltar à "PALETIZACAO".
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Conferindo o caminho da cópia
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_4.gif
+
+[OBJETO]
+Transporter - "EMP_PALLETS_FINALIZADOS_1"
+NetworkNode - "NN1"
+
+[ACAO_MOUSE]
+1°: Altere temporariamente a posição Y da "EMP_PALLETS_FINALIZADOS_1" para 10, para liberar o acesso ao NetworkNode "NN1".
+2°: Clique com o botão direito no "NN1" e, em Network View Mode, selecione "Show All".
+
+[OBSERVACAO]
+A cópia já aparece ligada ao mesmo caminho da empilhadeira original, portanto não é preciso conectá-la ao "NN1".
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Posicionando as duas empilhadeiras
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_5.gif
+
+[OBJETO]
+Transporter - "EMP_PALLETS_FINALIZADOS_1"
+Transporter - "EMP_PALLETS_FINALIZADOS_2"
+
+[PROPERTIES]
+[VISUALS]
+"EMP_PALLETS_FINALIZADOS_1" - [Mid6_small.png] X = 105.00 ; Y = 0.00 ; Z = 0.00
+"EMP_PALLETS_FINALIZADOS_2" - [Mid6_small.png] X = 115.00 ; Y = 0.00 ; Z = 0.00
+
+[ACAO_MOUSE]
+1°: Volte ao "Presentation Mode", clique com o botão direito no "NN1" e, em Network View Mode, selecione "None".
+2°: Retorne a "EMP_PALLETS_FINALIZADOS_1" para Y = 0 e posicione a "EMP_PALLETS_FINALIZADOS_2".
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Testando antes da conexão
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_6.png
+
+[ACAO_MOUSE]
+Clique em Reset e depois em Run.
+
+[OBSERVACAO]
+A quantidade expedida continua em 65 pallets, pois o Dispatcher "CC_EMP_PALLETS_FINALIZADOS" ainda envia tarefas apenas para a empilhadeira 1. A cópia trouxe as configurações e o caminho, mas não a ligação com o centro de controle.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Conectando a empilhadeira 2 ao centro de controle
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_7.gif
+
+[OBJETO]
+Dispatcher - "CC_EMP_PALLETS_FINALIZADOS"
+Transporter - "EMP_PALLETS_FINALIZADOS_2"
+
+[OBSERVACAO]
+As conexões estabelecidas neste passo são:
+Conexão com Atalho "A" de CC_EMP_PALLETS_FINALIZADOS → EMP_PALLETS_FINALIZADOS_2
+
+Se a conexão não for criada na primeira tentativa, repita o procedimento. Confira em Ports → Output Ports do Dispatcher se aparecem as duas empilhadeiras.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Analisando as duas empilhadeiras
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_8.gif
+
+[ACAO_MOUSE]
+Clique em Reset e Run. Depois, no gráfico de estados do Dashboard, selecione cada empilhadeira e passe o mouse sobre o trecho vermelho (Idle).
+
+[OBSERVACAO]
+A quantidade expedida passou de 65 para 106 pallets. As duas empilhadeiras ainda têm ociosidade (23,25% e 23,81%), portanto não é necessária uma terceira.
+[FIM_COLUNA]
+
+[COLUNA]
+[TITULO]
+Identificando o novo gargalo
+
+[PRINT]
+AULA6_MODELO12_ETAPA8_9.png
+
+[OBJETO]
+Combiner - "PALETIZACAO"
+
+[OBSERVACAO]
+Nada é alterado neste passo. A capacidade agora é limitada pela "PALETIZACAO" (Process Time = 240 s), que não consegue paletizar mais do que 106 pallets no turno, por isso ainda há grande estoque de placas. Conforme dito em vídeo, o Modelo 13 vai estudar o impacto de reduzir esse tempo de ciclo, com Experimenter e otimização.
+[FIM_COLUNA]
+
+[ETAPA] Etapa 09 - Resultados
+[COLUNA]
+[TITULO]
+Validando o modelo simulado.
+
+[PRINT]
+AULA6_MODELO12_RESULTADOS_1.png
+
+[ROTEIRO]
+Saída do modelo = 106 pallets = 106 * 20 = 2120 unidades
+LT médio até a saída da embalagem = 2880.06 s
+LT médio por modelo: Modelo 1 = 2917.22 s ; Modelo 2 = 2843.10 s
+
+[OBSERVACAO]
+Conforme dito em vídeo, pode haver uma pequena divergência no Lead Time, que é mais sensível a pequenas diferenças na modelagem. Ao finalizar, salve o modelo.
+[FIM_COLUNA]
